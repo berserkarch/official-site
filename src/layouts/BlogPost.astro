@@ -41,13 +41,15 @@ const {
     tags: tags || [],
   }}
 >
-  <main class="w-full max-w-[1280px] mx-auto px-4 mt-16">
+  <main
+    class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+  >
     <article>
       {
         showHeader && heroImage && (
-          <div class="flex justify-center mb-8 mt-8">
+          <div class="flex justify-center mb-12 sm:mb-16">
             <Image
-              class="max-w-[1020px] h-auto rounded-xl shadow-lg"
+              class="w-full max-w-[1020px] h-auto rounded-xl shadow-2xl"
               width={1020}
               height={510}
               src={heroImage}
@@ -56,48 +58,75 @@ const {
           </div>
         )
       }
-      <div class="max-w-[870px] mx-auto px-2">
+      <div class="max-w-[780px] mx-auto">
         {
           showHeader && (
-            <div class="mb-8 pb-6 text-center border-b border-gray-700">
-              <div class="text-sm text-gray-400 mb-4">
+            <header class="mb-12 pb-8 border-b border-gray-700/50">
+              <div class="text-sm text-gray-400 mb-6 text-center">
                 <FormattedDate date={pubDate} />
                 {updatedDate && (
-                  <div class="italic mt-2">
+                  <div class="italic mt-2 text-gray-500">
                     Last updated on <FormattedDate date={updatedDate} />
                   </div>
                 )}
               </div>
-              <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+              <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 leading-[1.2] tracking-tight text-center">
                 {title}
               </h1>
               {tags && tags.length > 0 && (
-                <div class="flex gap-2 flex-wrap justify-center pb-3">
+                <div class="flex gap-2 flex-wrap justify-center mt-6">
                   {tags.map((t) => (
                     <a
                       href={`/blog/tag/${t.replace(/\s+/g, "-").toLowerCase()}/`}
-                      class="px-3 py-1 text-sm bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-full transition-colors duration-200"
+                      class="px-3 py-1.5 text-xs font-medium bg-gray-800/80 hover:bg-gray-700 text-gray-300 hover:text-white rounded-full transition-all duration-200 border border-gray-700/50"
                     >
                       {t}
                     </a>
                   ))}
                 </div>
               )}
-            </div>
+            </header>
           )
         }
-        <ShareButtons title={title} url={Astro.url.toString()} />
-        <PostMeta
-          pubDate={pubDate}
-          readingTimeMin={readingTimeMin}
-          authorName={Astro.props.author || "Gaurav Raj"}
-        />
+
+        <div class="mb-8">
+          <PostMeta
+            pubDate={pubDate}
+            readingTimeMin={readingTimeMin}
+            authorName={Astro.props.author || "Gaurav Raj"}
+          />
+        </div>
+
+        <div class="mb-10">
+          <ShareButtons title={title} url={Astro.url.toString()} />
+        </div>
+
         <div
-          class="text-gray-300 text-lg leading-relaxed [&>h2]:text-3xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-2xl [&>h3]:font-semibold [&>h3]:text-white [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:mb-4 [&>ul]:mb-4 [&>ul]:list-disc [&>ul]:pl-6 [&>ol]:mb-4 [&>ol]:list-decimal [&>ol]:pl-6 [&>li]:mb-2 [&>pre]:mb-4 [&>pre]:p-4 [&>pre]:rounded-lg [&>pre]:overflow-x-auto [&>code]:text-sm [&>code]:bg-gray-800 [&>code]:px-1 [&>code]:py-0.5 [&>code]:rounded [&>a]:text-blue-400 [&>a]:hover:text-blue-300 [&>a]:underline [&>blockquote]:border-l-4 [&>blockquote]:border-gray-600 [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-gray-400"
+          class="prose prose-invert prose-lg max-w-none
+            [&>h2]:text-2xl [&>h2]:sm:text-3xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:mt-12 [&>h2]:mb-4 [&>h2]:leading-[1.3] [&>h2]:tracking-tight
+            [&>h3]:text-xl [&>h3]:sm:text-2xl [&>h3]:font-semibold [&>h3]:text-white [&>h3]:mt-10 [&>h3]:mb-3 [&>h3]:leading-[1.3]
+            [&>h4]:text-lg [&>h4]:sm:text-xl [&>h4]:font-semibold [&>h4]:text-gray-200 [&>h4]:mt-8 [&>h4]:mb-3
+            [&>p]:text-gray-300 [&>p]:mb-6 [&>p]:leading-[1.75] [&>p]:text-base [&>p]:sm:text-lg
+            [&>ul]:mb-6 [&>ul]:space-y-2 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:text-gray-300
+            [&>ol]:mb-6 [&>ol]:space-y-2 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:text-gray-300
+            [&>li]:leading-[1.75] [&>li]:text-base [&>li]:sm:text-lg
+            [&>li>p]:mb-2
+            [&>pre]:mb-6 [&>pre]:p-4 [&>pre]:rounded-lg [&>pre]:overflow-x-auto [&>pre]:bg-gray-900/50 [&>pre]:border [&>pre]:border-gray-800
+            [&>code]:text-sm [&>code]:font-mono [&>code]:bg-gray-800/60 [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:rounded [&>code]:text-gray-200 [&>code]:border [&>code]:border-gray-700/50
+            [&>pre>code]:bg-transparent [&>pre>code]:p-0 [&>pre>code]:border-0
+            [&>a]:text-blue-400 [&>a]:hover:text-blue-300 [&>a]:underline [&>a]:decoration-blue-400/30 [&>a]:hover:decoration-blue-300/50 [&>a]:underline-offset-2 [&>a]:transition-colors
+            [&>blockquote]:border-l-4 [&>blockquote]:border-blue-500/50 [&>blockquote]:pl-6 [&>blockquote]:py-1 [&>blockquote]:my-6 [&>blockquote]:italic [&>blockquote]:text-gray-400 [&>blockquote]:bg-gray-800/20
+            [&>hr]:my-12 [&>hr]:border-gray-700/50
+            [&>img]:rounded-lg [&>img]:my-8 [&>img]:shadow-lg
+            [&_strong]:text-white [&_strong]:font-semibold
+            [&_em]:text-gray-300"
         >
           <slot />
         </div>
-        <PostNav prev={prevPost} next={nextPost} />
+
+        <div class="mt-16 pt-8 border-t border-gray-700/50">
+          <PostNav prev={prevPost} next={nextPost} />
+        </div>
       </div>
     </article>
   </main>
